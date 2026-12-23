@@ -38,7 +38,7 @@ const CATEGORY_LABELS = {
   social: 'Social',
   cursed: 'Cursed',
   economy: 'Economy',
-  game-mechanics: 'Mechanics',
+  'game-mechanics': 'Mechanics',
   management: 'Management',
   minigame: 'Minigame',
   transportation: 'Transport',

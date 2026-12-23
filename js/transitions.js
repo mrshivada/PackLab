@@ -1,8 +1,11 @@
 // Smooth cross-page transitions for PackLab
-document.addEventListener('DOMContentLoaded', () => {
-  // Fade in on load
+function initPageTransitions() {
+  // Always ensure page becomes visible on load
+  document.body.classList.remove('page-leaving');
   requestAnimationFrame(() => {
-    document.body.classList.add('page-ready');
+    requestAnimationFrame(() => {
+      document.body.classList.add('page-ready');
+    });
   });
 
   // Intercept internal HTML links for smooth fade-out
@@ -26,12 +29,17 @@ document.addEventListener('DOMContentLoaded', () => {
       document.body.classList.add('page-leaving');
       setTimeout(() => {
         window.location.href = href;
-      }, 240);
+      }, 260);
     });
   });
-});
+}
 
-// Handle browser back/forward cache (bfcache)
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', initPageTransitions);
+} else {
+  initPageTransitions();
+}
+
 window.addEventListener('pageshow', () => {
   document.body.classList.remove('page-leaving');
   document.body.classList.add('page-ready');
