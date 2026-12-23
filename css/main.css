@@ -869,3 +869,33 @@ tr:last-child td {
   border-color: var(--copper);
   color: var(--text);
 }
+
+/* Smooth Cross-Page Transitions */
+body {
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.28s ease, transform 0.28s ease;
+}
+
+body.page-ready {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+body.page-leaving {
+  opacity: 0;
+  transform: translateY(-6px);
+  pointer-events: none;
+}
+
+/* Enhanced Splash Exit (non-skippable) */
+.splash-overlay {
+  transition: opacity 0.65s ease, transform 0.65s ease, visibility 0.65s ease;
+}
+
+.splash-overlay.hidden {
+  opacity: 0;
+  transform: scale(1.03);
+  visibility: hidden;
+  pointer-events: none;
+}
