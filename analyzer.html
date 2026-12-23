@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PackLab — Modpack Analyzer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/variables.css?v=5" />
+  <link rel="stylesheet" href="css/reset.css?v=5" />
+  <link rel="stylesheet" href="css/main.css?v=5" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js" defer></script>
+</head>
+<body>
+  <main class="page">
+    <header class="intro">
+      <div class="brand">
+        <h1>PackLab</h1>
+        <a href="https://github.com/mrshivada/PackLab" target="_blank" rel="noopener" class="repo-link">Star On GitHub</a>
+      </div>
+      <nav class="nav" aria-label="Tools">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="converter.html" class="nav-link">Converter</a>
+        <a href="analyzer.html" class="nav-link active">Modpack Analyzer</a>
+        <a href="crash.html" class="nav-link">Crash Log Analyzer</a>
+      </nav>
+      <p class="lead">
+        Inspect a .mrpack or .zip modpack before converting. Categorize mods, separate client vs. server side, and flag missing or incompatible dependencies.
+      </p>
+    </header>
+
+    <div class="notice" id="noticeBox" role="status"></div>
+
+    <section class="drop-area" id="dropzone" tabindex="0" aria-label="Upload modpack file">
+      <input type="file" id="fileInput" accept=".mrpack,.zip" />
+      <p class="drop-title">Drop your .mrpack or .zip file here</p>
+      <p class="drop-sub">Runs 100% in your browser via the Modrinth API v2</p>
+      <div class="file-info" id="fileInfo">
+        <span id="infoName"></span>
+        <span id="infoMods"></span>
+        <span id="infoDetected"></span>
+      </div>
+    </section>
+
+    <div class="progress-wrap" id="progressWrap">
+      <div class="progress-meta">
+        <span id="progressText">Preparing...</span>
+        <span id="progressPct">0%</span>
+      </div>
+      <div class="progress-bar">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+    </div>
+
+    <section class="results" id="resultsSection">
+      <div class="stats-grid">
+        <div class="stat-card">
+          <span class="stat-label">Total Mods</span>
+          <span class="stat-value copper" id="statTotal">0</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Client-Only</span>
+          <span class="stat-value" id="statClient">0</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Server-Only</span>
+          <span class="stat-value" id="statServer">0</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Missing / Conflicts</span>
+          <span class="stat-value err" id="statIssues">0</span>
+        </div>
+      </div>
+
+      <div class="panel" id="issuesPanel" style="display: none;">
+        <div class="panel-title">
+          <span>Dependency &amp; Conflict Alerts</span>
+          <span class="badge badge-err" id="issueCountBadge">0</span>
+        </div>
+        <div class="issue-list" id="issuesList"></div>
+      </div>
+
+      <div class="results-bar">
+        <div class="tabs" role="tablist">
+          <button type="button" class="tab active" data-side="all">All</button>
+          <button type="button" class="tab" data-side="client">Client Only</button>
+          <button type="button" class="tab" data-side="server">Server Only</button>
+          <button type="button" class="tab" data-side="both">Both</button>
+          <button type="button" class="tab" data-side="issues">Issues</button>
+        </div>
+        <select id="categoryFilter" class="filter-select" aria-label="Filter by category">
+          <option value="all">All Categories</option>
+        </select>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Mod</th>
+              <th>Side</th>
+              <th>Category</th>
+              <th>Dependencies</th>
+            </tr>
+          </thead>
+          <tbody id="analyzerBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="js/analyzer.js?v=5"></script>
+</body>
+</html>

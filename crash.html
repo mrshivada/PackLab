@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PackLab — Crash Log Analyzer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/variables.css?v=5" />
+  <link rel="stylesheet" href="css/reset.css?v=5" />
+  <link rel="stylesheet" href="css/main.css?v=5" />
+</head>
+<body>
+  <main class="page">
+    <header class="intro">
+      <div class="brand">
+        <h1>PackLab</h1>
+        <a href="https://github.com/mrshivada/PackLab" target="_blank" rel="noopener" class="repo-link">Star On GitHub</a>
+      </div>
+      <nav class="nav" aria-label="Tools">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="converter.html" class="nav-link">Converter</a>
+        <a href="analyzer.html" class="nav-link">Modpack Analyzer</a>
+        <a href="crash.html" class="nav-link active">Crash Log Analyzer</a>
+      </nav>
+      <p class="lead">
+        Drop your crash-report.txt or latest.log file to detect crashing mods, version mismatches, and missing dependencies with direct Modrinth links.
+      </p>
+    </header>
+
+    <div class="notice" id="noticeBox" role="status"></div>
+
+    <section class="drop-area" id="dropzone" tabindex="0" aria-label="Upload crash report or log file">
+      <input type="file" id="fileInput" accept=".txt,.log" />
+      <p class="drop-title">Drop your crash-report.txt or latest.log here</p>
+      <p class="drop-sub">or click to choose a .txt / .log file from your computer</p>
+      <div class="file-info" id="fileInfo">
+        <span id="infoName"></span>
+        <span id="infoLines"></span>
+      </div>
+    </section>
+
+    <section class="config">
+      <div class="field">
+        <label for="logPaste">Or paste log text directly</label>
+        <textarea id="logPaste" class="log-textarea" placeholder="Paste crash-report.txt or latest.log content here..."></textarea>
+      </div>
+      <div class="action-row">
+        <button type="button" class="btn-convert" id="analyzeBtn">Analyze Log</button>
+        <button type="button" class="btn-download" id="clearBtn">Clear</button>
+      </div>
+    </section>
+
+    <section class="results" id="resultsSection">
+      <div class="stats-grid">
+        <div class="stat-card">
+          <span class="stat-label">Issues Found</span>
+          <span class="stat-value err" id="statFound">0</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Missing Mods</span>
+          <span class="stat-value copper" id="statMissing">0</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Conflicts / Mismatch</span>
+          <span class="stat-value" id="statMismatch">0</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Crash Exceptions</span>
+          <span class="stat-value" id="statExceptions">0</span>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-title">
+          <span>Detected Problems &amp; Suggested Fixes</span>
+        </div>
+        <div class="issue-list" id="issuesList"></div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="js/crash.js?v=5"></script>
+</body>
+</html>
