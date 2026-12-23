@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pack Converter</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/variables.css?v=4" />
+  <link rel="stylesheet" href="css/reset.css?v=4" />
+  <link rel="stylesheet" href="css/main.css?v=4" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js" defer></script>
+</head>
+<body>
+  <main class="page">
+    <header class="intro">
+      <div class="brand">
+        <h1>PackConverter</h1>
+        <a href="https://github.com/mrshivada/pack-converter" target="_blank" rel="noopener" class="repo-link">Star On GitHub</a>
+      </div>
+      <p class="lead">
+        Convert Minecraft modpack archives to another version right in your browser. Your files never leave your device.
+      </p>
+    </header>
+
+    <div class="notice" id="noticeBox" role="status"></div>
+
+    <section class="drop-area" id="dropzone" tabindex="0" aria-label="Upload modpack file">
+      <input type="file" id="fileInput" accept=".mrpack,.zip,.rar" />
+      <p class="drop-title">Drop your .mrpack or .zip file here</p>
+      <p class="drop-sub">or click to choose from your computer</p>
+      <div class="file-info" id="fileInfo">
+        <span id="infoName"></span>
+        <span id="infoMods"></span>
+        <span id="infoDetected"></span>
+      </div>
+    </section>
+
+    <section class="config">
+      <div class="fields">
+        <div class="field">
+          <label for="currentVersion">Current version</label>
+          <input type="text" id="currentVersion" placeholder="1.20.1" autocomplete="off" />
+        </div>
+        <div class="field">
+          <label for="targetVersion">Target version</label>
+          <input type="text" id="targetVersion" placeholder="1.21.1" autocomplete="off" />
+        </div>
+        <div class="field">
+          <label for="loaderSelect">Mod loader</label>
+          <select id="loaderSelect">
+            <option value="fabric">Fabric</option>
+            <option value="neoforge">NeoForge</option>
+            <option value="forge">Forge</option>
+            <option value="quilt">Quilt</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="quick-row">
+        <span class="quick-label">Quick target:</span>
+        <button type="button" class="chip" data-ver="1.21.4">1.21.4</button>
+        <button type="button" class="chip" data-ver="1.21.1">1.21.1</button>
+        <button type="button" class="chip" data-ver="1.20.4">1.20.4</button>
+        <button type="button" class="chip" data-ver="1.20.1">1.20.1</button>
+      </div>
+
+      <div class="action-row">
+        <button type="button" class="btn-convert" id="convertBtn" disabled>Convert</button>
+        <div class="progress-wrap" id="progressWrap">
+          <div class="progress-meta">
+            <span id="progressText">Preparing...</span>
+            <span id="progressPct">0%</span>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="results" id="resultsSection">
+      <div class="results-bar">
+        <div class="tabs" role="tablist">
+          <button type="button" class="tab active" data-filter="all">All (<span id="countAll">0</span>)</button>
+          <button type="button" class="tab" data-filter="ok">Success (<span id="countOk">0</span>)</button>
+          <button type="button" class="tab" data-filter="err">Missing (<span id="countErr">0</span>)</button>
+        </div>
+        <button type="button" class="btn-download" id="downloadBtn" disabled>Download ZIP</button>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Mod</th>
+              <th>Status</th>
+              <th>Note</th>
+            </tr>
+          </thead>
+          <tbody id="resultsBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="history-section" id="historySection" style="display: none;">
+      <h2 class="history-title">Recent Conversions</h2>
+      <ul class="history-list" id="historyList">
+      </ul>
+    </section>
+
+    <details id="logDetails" class="log-section">
+      <summary>Process log</summary>
+      <div class="log-box" id="logBox">Waiting.</div>
+    </details>
+  </main>
+
+  <script type="module" src="js/app.js?v=4"></script>
+</body>
+</html>
