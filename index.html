@@ -7,21 +7,20 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/variables.css?v=6" />
-  <link rel="stylesheet" href="css/reset.css?v=6" />
-  <link rel="stylesheet" href="css/main.css?v=6" />
+  <link rel="stylesheet" href="css/variables.css?v=9" />
+  <link rel="stylesheet" href="css/reset.css?v=9" />
+  <link rel="stylesheet" href="css/main.css?v=9" />
 </head>
 <body>
-  <!-- Splash Screen (4.5s) -->
+  <!-- Splash Screen (4.5s, non-skippable) -->
   <div class="splash-overlay" id="splashOverlay" role="dialog" aria-label="Welcome screen">
     <div class="splash-card">
       <span class="splash-logo">PackLab</span>
-      <h1 class="splash-title" id="splashGreeting">Welcome</h1>
-      <p class="splash-sub">Preparing your client-side Minecraft modpack toolkit...</p>
+      <h1 class="splash-title">Welcome</h1>
+      <p class="splash-sub">Convert, analyze, and fix your modpacks in one place.</p>
       <div class="splash-bar" aria-hidden="true">
         <div class="splash-bar-fill" id="splashBarFill"></div>
       </div>
-      <button type="button" class="splash-skip" id="splashSkip">Skip</button>
     </div>
   </div>
 
@@ -32,7 +31,7 @@
         <h1>PackLab</h1>
         <a href="https://github.com/mrshivada/PackLab" target="_blank" rel="noopener" class="repo-link">Star On GitHub</a>
       </div>
-      <p class="lead" id="hubGreeting">
+      <p class="lead">
         Choose a tool to get started. Everything runs 100% locally in your browser.
       </p>
     </header>
@@ -68,69 +67,21 @@
 
     <footer class="hub-footer">
       <span>100% client-side · Powered by Modrinth API v2</span>
-      <button type="button" class="name-edit-btn" id="editNameBtn">Set display name</button>
     </footer>
   </main>
 
+  <script src="js/transitions.js?v=9"></script>
   <script>
-    const NAME_KEY = 'packlab_display_name';
     const splashOverlay = document.getElementById('splashOverlay');
     const splashBarFill = document.getElementById('splashBarFill');
-    const splashSkip = document.getElementById('splashSkip');
-    const splashGreeting = document.getElementById('splashGreeting');
-    const hubGreeting = document.getElementById('hubGreeting');
-    const editNameBtn = document.getElementById('editNameBtn');
 
-    function getSavedName() {
-      return localStorage.getItem(NAME_KEY) || '';
-    }
-
-    function applyGreeting() {
-      const name = getSavedName().trim();
-      if (name) {
-        splashGreeting.textContent = `Welcome, ${name}`;
-        hubGreeting.textContent = `Welcome back, ${name}. Choose a tool to get started — everything runs 100% in your browser.`;
-        editNameBtn.textContent = 'Change name';
-      } else {
-        splashGreeting.textContent = 'Welcome';
-        hubGreeting.textContent = 'Choose a tool to get started. Everything runs 100% locally in your browser.';
-        editNameBtn.textContent = 'Set display name';
-      }
-    }
-
-    let dismissed = false;
-    function hideSplash() {
-      if (dismissed) return;
-      dismissed = true;
-      splashOverlay.classList.add('hidden');
-    }
-
-    applyGreeting();
-
-    // Animate progress bar over 4.5s and auto-dismiss
     requestAnimationFrame(() => {
       splashBarFill.style.width = '100%';
     });
-    const timer = setTimeout(hideSplash, 4500);
 
-    splashSkip.addEventListener('click', () => {
-      clearTimeout(timer);
-      hideSplash();
-    });
-
-    editNameBtn.addEventListener('click', () => {
-      const current = getSavedName();
-      const input = prompt('Enter your name or Google display name (stored locally only):', current);
-      if (input !== null) {
-        const trimmed = input.trim();
-        if (trimmed) {
-          localStorage.setItem(NAME_KEY, trimmed);
-        } else {
-          localStorage.removeItem(NAME_KEY);
-        }
-        applyGreeting();
-      }
-    });
+    setTimeout(() => {
+      splashOverlay.classList.add('hidden');
+    }, 4500);
   </script>
 </body>
 </html>
