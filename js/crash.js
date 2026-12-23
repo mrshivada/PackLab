@@ -85,8 +85,7 @@ function parseLogIssues(text) {
   }
 
   // 1. Fabric Loader: Missing / incompatible mod dependency
-  const fabricMissingRe = /Mod\s+'([^']+)'\s+\(([^)]+)\)\s+([^\s]+)\s+requires\s+(?:version\s+([^\s]+)\s+or\s+later\s+of|any\s+version\s+of|version\s+([^\s]+)\s+of)\s+([^,
-]+),\s+which\s+is\s+(missing|wrong version)/gi;
+  const fabricMissingRe = /Mod\s+'([^']+)'\s+\(([^)]+)\)\s+([^\s]+)\s+requires\s+(?:version\s+([^\s]+)\s+or\s+later\s+of|any\s+version\s+of|version\s+([^\s]+)\s+of)\s+([^,\r\n]+),\s+which\s+is\s+(missing|wrong version)/gi;
   for (const m of text.matchAll(fabricMissingRe)) {
     const sourceName = m[1];
     const reqMod = m[6].trim();
@@ -103,8 +102,7 @@ function parseLogIssues(text) {
   }
 
   // 2. Forge / NeoForge: Missing mandatory dependency
-  const forgeMissingRe = /Mod\s+(\S+)\s+requires\s+(\S+)\s+([^
-]+)/gi;
+  const forgeMissingRe = /Mod\s+(\S+)\s+requires\s+(\S+)\s+([^\r\n]+)/gi;
   for (const m of text.matchAll(forgeMissingRe)) {
     if (m[0].toLowerCase().includes('missing') || m[0].toLowerCase().includes('not installed')) {
       const modId = m[2].replace(/['"]/g, '');
@@ -120,9 +118,7 @@ function parseLogIssues(text) {
   }
 
   // 3. Incompatible mods (Fabric)
-  const incompatRe = /Mod\s+'([^']+)'\s+\([^)]+\)[^
-]*incompatible\s+with\s+([^
-.]+)/gi;
+  const incompatRe = /Mod\s+'([^']+)'\s+\([^)]+\)[^\r\n]*incompatible\s+with\s+([^\r\n.]+)/gi;
   for (const m of text.matchAll(incompatRe)) {
     addIssue(`incomp:${m[1]}:${m[2]}`, {
       category: 'mismatch',
@@ -147,8 +143,7 @@ function parseLogIssues(text) {
   }
 
   // 5. Java version mismatch (UnsupportedClassVersionError)
-  const classVerRe = /UnsupportedClassVersionError[^
-]+class file version (\d+)/i;
+  const classVerRe = /UnsupportedClassVersionError[^\r\n]+class file version (\d+)/i;
   const cvMatch = text.match(classVerRe);
   if (cvMatch) {
     const versionMap = { '61': 'Java 17', '65': 'Java 21', '69': 'Java 25' };
@@ -164,8 +159,7 @@ function parseLogIssues(text) {
   }
 
   // 6. Mixin apply failed
-  const mixinRe = /Mixin apply for mod (\S+) failed[^
-]*/gi;
+  const mixinRe = /Mixin apply for mod (\S+) failed[^\r\n]*/gi;
   for (const m of text.matchAll(mixinRe)) {
     const modId = m[1];
     addIssue(`mixin:${modId}`, {
@@ -179,8 +173,7 @@ function parseLogIssues(text) {
   }
 
   // 7. Generic ClassNotFound / NoClassDefFoundError
-  const noClassRe = /(?:NoClassDefFoundError|ClassNotFoundException):\s*([^\s
-]+)/gi;
+  const noClassRe = /(?:NoClassDefFoundError|ClassNotFoundException):\s*([^\s\r\n]+)/gi;
   for (const m of text.matchAll(noClassRe)) {
     const cls = m[1].replace(/\//g, '.');
     addIssue(`noclass:${cls}`, {
@@ -260,7 +253,6 @@ async function analyzeLog(text) {
       fallbackLink.textContent = `Search "${issue.query}" on Modrinth`;
       actionsDiv.appendChild(fallbackLink);
 
-      // Try to resolve exact Modrinth project URL
       searchProjects(issue.query, 1).then(hits => {
         if (hits && hits[0]) {
           fallbackLink.href = `https://modrinth.com/mod/${encodeURIComponent(hits[0].slug)}`;
